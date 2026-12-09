@@ -1,0 +1,30 @@
+### baseurl
+@baseUrl=http://localhost:3000
+
+### GET page by slug with a 404 response
+GET {{baseUrl}}/api/redirect/docker
+
+### GET available links
+GET {{baseUrl}}/api/links
+
+### POST new link
+POST {{baseUrl}}/api/links
+Content-Type: application/json
+
+{
+    "slug": "python",
+    "link": "https://academia.holamundo.io/courses/take/ultimate-python/lessons/42876328-10-ejercicio"
+}
+
+### PUT link
+PUT {{baseUrl}}/api/links/1
+Content-Type: application/json
+
+{
+    "id": 1,
+    "slug": "node",
+    "link": "https://academia.holamundo.io/courses/take/nodejs-fundamentos/lessons/79058395-01-introduccion-al-curso-de-nodejs"
+}
+
+### DELETE link
+DELETE {{baseUrl}}/api/links/3
