@@ -8,6 +8,7 @@ A small URL shortener API built with Node.js and Express as a learning project. 
 - [Express](https://expressjs.com/) 5
 - [Joi](https://joi.dev/) for request validation
 - [Helmet](https://helmetjs.github.io/) for security headers
+- [Docker]
 
 ## Getting started
 
