@@ -1,0 +1,39 @@
+services:
+  api-1:
+    # "build" specifies the path of the dockerfile to use for the service
+    build: ./
+    ports:
+      - 3000:3000
+    environment:
+      - PORT=3000
+    volumes:
+      - ./storage:/app/storage
+    depends_on:
+      - db
+  db:
+    # "image" indicates the base image to use for the service
+    image: postgres:15.20-alpine3.24
+    environment:
+      - POSTGRES_USER=${APP_DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
+    # healthcheck to tell docker compose that the db is ready and can continue starting the dependent services
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${APP_DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    # Named volume keeps the Postgres data when the container is removed or recreated
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  # its a useful php db admin service to access the db from a browser
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
+    depends_on:
+      - db
+# It creates a docker volume with the default options
+volumes:
+  pgdata:
